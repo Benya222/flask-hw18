@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <main>
+      {% if message %}
+      <div style="border: 1px solid black">Заявка оброблена</div>
+      {% endif %}
+      <ul>
+        {% for tour in tours %}
+        <li>
+          <article>
+            <h2>{{ tour["name"] }}</h2>
+            <p>{{ tour["description"] }}</p>
+            <span>Ціна: {{ tour["price"] }}</span><br />
+            <span>Місто: {{ tour["place"] }}</span><br />
+            <span>Дата: {{ tour["date"] }}</span>
+            <a href="{{ url_for('booking', tour_name=tour['name']) }}"
+              >Забронювати</a
+            >
+          </article>
+        </li>
+        {% endfor %}
+      </ul>
+    </main>
+  </body>
+</html>
