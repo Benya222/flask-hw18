@@ -58,6 +58,11 @@ def booking(tour_name):
     return render_template("booking.html", tour_name=tour_name)
 
 
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+
 app.run(debug=True)
 
 
